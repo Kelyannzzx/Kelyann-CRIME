@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet TDB | Kelyann CRIME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page-title="Projet TDB">
+  <div class="background fx-blur"></div>
+  <div class="background fx-grid"></div>
+
+  <header class="hero" id="home">
+    <nav class="nav">
+      <div class="brand">
+        <div class="geii-logo">
+          <img class="logo-img" src="Image/geii-logo.svg" alt="Logo GEII">
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="experience.html">Expérience</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html" aria-current="page">Projets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="projects.html">← Projets</a>
+    </nav>
+    <div class="hero-grid project-page-hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">SAE · Semestre 1 · Baby Corporation · EQ23</p>
+        <h1>Thermomètre de Bain pour Bébé</h1>
+        <p class="lead">Concevoir un circuit électronique qui mesure la température de l'eau du bain et signale par trois LEDs si l'eau est froide, tiède ou chaude — autonomie 24 h, coût inférieur à 20 €.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+
+      <div class="proj-hero-img reveal">
+        <img src="Image/tdb-montage.jpg" alt="Montage final du thermomètre de bain TDB" class="proj-zoomable">
+      </div>
+
+      <!-- Stats -->
+      <div class="proj-stats reveal">
+        <div class="proj-stat">
+          <span class="proj-stat-num">3</span>
+          <span class="proj-stat-label">LEDs signal</span>
+        </div>
+        <div class="proj-stat-div"></div>
+        <div class="proj-stat">
+          <span class="proj-stat-num">36,6 h</span>
+          <span class="proj-stat-label">Autonomie réelle</span>
+        </div>
+        <div class="proj-stat-div"></div>
+        <div class="proj-stat">
+          <span class="proj-stat-num">6,68 €</span>
+          <span class="proj-stat-label">Coût total</span>
+        </div>
+        <div class="proj-stat-div"></div>
+        <div class="proj-stat">
+          <span class="proj-stat-num">✓</span>
+          <span class="proj-stat-label">Conforme DDV</span>
+        </div>
+      </div>
+
+      <div class="project-page-layout">
+        <div class="project-page-main">
+
+          <!-- Présentation -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Présentation du projet</h2>
+            <p>Projet réalisé en équipe de 4 pour <strong>Baby Corporation</strong>, encadré par F. AUGEREAU et A. ADEL. L'objectif : concevoir un thermomètre de bain pour nourrissons sur <button class="proj-explain" data-explain="pcb">circuit imprimé (PCB) ⓘ</button> double face (100 × 60 mm).</p>
+            <p>Le principe est simple : un capteur mesure la température de l'eau. Un circuit électronique compare cette valeur à deux seuils et allume une seule LED selon le résultat — <strong>bleue</strong> (eau froide, &lt; 35,5 °C), <strong>verte</strong> (eau idéale, 35,5–38,4 °C) ou <strong>rouge</strong> (eau trop chaude, &gt; 38,4 °C).</p>
+          </div>
+
+          <!-- Synoptique -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Architecture du circuit</h2>
+            <p>Le circuit est organisé en 4 blocs fonctionnels : <strong>Acquisition</strong> (le capteur lit la température), <strong>Traitement</strong> (un circuit compare et décide), <strong>Action</strong> (les LEDs s'allument) et <strong>Énergie</strong> (la batterie alimente l'ensemble).</p>
+            <div class="proj-img-block">
+              <img src="Image/tdb-synoptique.png" alt="Synoptique d'architecture" class="proj-zoomable">
+            </div>
+          </div>
+
+          <!-- LEDs en fonctionnement -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Les 3 signaux de température</h2>
+            <div class="proj-gallery-3">
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-led-bleue.jpg" alt="LED bleue — eau froide" class="proj-zoomable">
+                <span>🔵 Eau froide — &lt; 35,5 °C</span>
+              </div>
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-led-verte.jpg" alt="LED verte — eau tiède" class="proj-zoomable">
+                <span>🟢 Eau idéale — 35,5–38,4 °C</span>
+              </div>
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-led-rouge.jpg" alt="LED rouge — eau chaude" class="proj-zoomable">
+                <span>🔴 Eau chaude — &gt; 38,4 °C</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technique -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Comment ça fonctionne ?</h2>
+            <div class="proj-specs-grid">
+              <div class="proj-spec-item">
+                <span class="proj-spec-label">Capteur <button class="proj-explain-inline" data-explain="lm35">ⓘ</button></span>
+                <span class="proj-spec-val">LM35DZ — 10 mV par degré</span>
+              </div>
+              <div class="proj-spec-item">
+                <span class="proj-spec-label">Comparateur <button class="proj-explain-inline" data-explain="comparateur">ⓘ</button></span>
+                <span class="proj-spec-val">MCP6002 — compare capteur aux seuils</span>
+              </div>
+              <div class="proj-spec-item">
+                <span class="proj-spec-label">Logique <button class="proj-explain-inline" data-explain="nor">ⓘ</button></span>
+                <span class="proj-spec-val">74HC02N (porte NOR) — une seule LED à la fois</span>
+              </div>
+              <div class="proj-spec-item">
+                <span class="proj-spec-label">Batterie <button class="proj-explain-inline" data-explain="lipo">ⓘ</button></span>
+                <span class="proj-spec-val">LiPo 2S 7,4 V — 350 mAh</span>
+              </div>
+              <div class="proj-spec-item">
+                <span class="proj-spec-label">Régulateur <button class="proj-explain-inline" data-explain="regulateur">ⓘ</button></span>
+                <span class="proj-spec-val">LM78L05 — convertit 7,4 V en 5 V</span>
+              </div>
+              <div class="proj-spec-item">
+                <span class="proj-spec-label">Interrupteur</span>
+                <span class="proj-spec-val">DPDT JS202011 — coupure totale</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marche/arrêt + autonomie -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Marche / Arrêt & Autonomie</h2>
+            <div class="proj-gallery-3">
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-on.jpg" alt="Thermomètre en marche" class="proj-zoomable">
+                <span>Appareil en marche</span>
+              </div>
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-off.jpg" alt="Thermomètre à l'arrêt" class="proj-zoomable">
+                <span>Appareil à l'arrêt</span>
+              </div>
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-autonomie.jpg" alt="Test d'autonomie" class="proj-zoomable">
+                <span>Mesure du courant (7,63 mA → 36,6 h)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seuils -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Vérification des seuils</h2>
+            <p>On a mesuré les tensions exactes à partir desquelles la LED change. Ces valeurs ont été comparées aux calculs théoriques — l'écart est inférieur à 2 %, ce qui est très précis pour un circuit fabriqué à la main.</p>
+            <div class="proj-gallery-2">
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-seuil-froid.png" alt="Seuil froid — 35,5 °C" class="proj-zoomable">
+                <span>Seuil froid : 35,5 °C — erreur 1,4 %</span>
+              </div>
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-seuil-chaud.png" alt="Seuil chaud — 38,4 °C" class="proj-zoomable">
+                <span>Seuil chaud : 38,4 °C — erreur 1,5 %</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Schémas -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Schémas électroniques</h2>
+            <p>Le <strong>schéma ISIS</strong> montre comment les composants sont connectés. Le <strong>routage ARES</strong> est le plan du circuit imprimé tel qu'il a été gravé et fabriqué à l'IUT.</p>
+            <div class="proj-gallery-2">
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-schema-isis.png" alt="Schéma ISIS" class="proj-zoomable">
+                <span>Schéma électrique (ISIS)</span>
+              </div>
+              <div class="proj-gallery-item">
+                <img src="Image/tdb-schema-ares.png" alt="Routage ARES" class="proj-zoomable">
+                <span>Plan du circuit imprimé (ARES)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Composants -->
+          <div class="proj-card reveal">
+            <h2 class="proj-card-title">Tableau des composants</h2>
+            <p>Liste complète des composants retenus avec leurs références, caractéristiques et rôles dans le circuit.</p>
+            <div class="proj-img-block">
+              <img src="Image/tdb-composants.png" alt="Tableau des composants" class="proj-zoomable">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="project-page-side">
+
+          <div class="proj-side-card reveal">
+            <h4>Infos projet</h4>
+            <div class="proj-side-list">
+              <div class="proj-side-item"><span>Client</span><strong>Baby Corporation</strong></div>
+              <div class="proj-side-item"><span>Équipe</span><strong>EQ23 · GEII Bordeaux</strong></div>
+              <div class="proj-side-item"><span>PCB</span><strong>Double face 100 × 60 mm</strong></div>
+              <div class="proj-side-item"><span>Coût</span><strong class="proj-ok">6,68 € ≤ 20 € ✓</strong></div>
+              <div class="proj-side-item"><span>Autonomie</span><strong class="proj-ok">36,6 h ≥ 24 h ✓</strong></div>
+            </div>
+          </div>
+
+          <div class="proj-side-card reveal">
+            <h4>Résultats des tests</h4>
+            <div class="proj-side-list">
+              <div class="proj-side-item"><span>Allumages LEDs</span><strong class="proj-ok">✓ Conforme</strong></div>
+              <div class="proj-side-item"><span>Seuils</span><strong class="proj-ok">✓ Erreur &lt; 2 %</strong></div>
+              <div class="proj-side-item"><span>Intensité LEDs</span><strong class="proj-ok">✓ Erreur &lt; 10 %</strong></div>
+              <div class="proj-side-item"><span>Autonomie</span><strong class="proj-ok">✓ 36,6 h</strong></div>
+              <div class="proj-side-item"><span>Marche/Arrêt</span><strong class="proj-ok">✓ Conforme</strong></div>
+              <div class="proj-side-item"><span>Trous de fixation</span><strong style="color:#d97706">⚠ 3,19 mm / 4 mm</strong></div>
+            </div>
+          </div>
+
+          <div class="proj-side-card reveal">
+            <h4>Document</h4>
+            <a class="proj-doc-link" href="docs/TDB_DDC_EQ23.docx" target="_blank" rel="noreferrer">
+              <span class="proj-doc-icon">📄</span>
+              <span class="proj-doc-label">DDC — TDB EQ23<br><small>Dossier de conception</small></span>
+              <span class="proj-doc-arrow">↗</span>
+            </a>
+          </div>
+
+          <div class="proj-side-card reveal">
+            <h4>Étapes clés</h4>
+            <div class="proj-steps">
+              <div class="proj-step proj-step-done">CPR — Choix des composants</div>
+              <div class="proj-step proj-step-done">CDT — Dimensionnement & simulation</div>
+              <div class="proj-step proj-step-done">Fabrication PCB — gravure & soudure</div>
+              <div class="proj-step proj-step-done">DDV — Tests & vérifications</div>
+              <div class="proj-step proj-step-done">Livraison client</div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals explicatifs -->
+  <div class="proj-modal" id="explain-pcb"><div class="proj-modal-bd"></div><div class="proj-modal-bx"><button class="proj-modal-cl">✕</button><h4>Circuit imprimé (PCB)</h4><p>Un PCB (Printed Circuit Board) est une carte sur laquelle sont soudés tous les composants électroniques. Au lieu de relier les composants avec des fils, les connexions sont gravées directement dans une fine couche de cuivre sur la carte. C'est ce qu'on trouve dans tous les appareils électroniques du quotidien.</p></div></div>
+  <div class="proj-modal" id="explain-lm35"><div class="proj-modal-bd"></div><div class="proj-modal-bx"><button class="proj-modal-cl">✕</button><h4>Capteur LM35DZ</h4><p>Le LM35DZ est un petit composant qui mesure la température et la convertit en tension électrique : pour chaque degré Celsius, il produit 10 millivolts. Par exemple, à 37 °C, il sort 370 mV. Le circuit lit ensuite cette tension pour savoir si l'eau est froide, tiède ou chaude.</p></div></div>
+  <div class="proj-modal" id="explain-comparateur"><div class="proj-modal-bd"></div><div class="proj-modal-bx"><button class="proj-modal-cl">✕</button><h4>Comparateur MCP6002</h4><p>Un comparateur est un circuit qui compare deux tensions et dit laquelle est la plus grande. Ici, il compare la tension du capteur (qui représente la température) à deux valeurs de référence (les seuils froid et chaud). Selon le résultat, il envoie un signal qui détermine quelle LED doit s'allumer.</p></div></div>
+  <div class="proj-modal" id="explain-nor"><div class="proj-modal-bd"></div><div class="proj-modal-bx"><button class="proj-modal-cl">✕</button><h4>Porte NOR 74HC02N</h4><p>Une porte logique est un composant qui prend des signaux électriques en entrée et produit un résultat selon des règles mathématiques. La porte NOR permet ici de s'assurer qu'une seule LED à la fois peut être allumée — impossible d'avoir deux couleurs simultanément, ce qui garantit une lecture claire.</p></div></div>
+  <div class="proj-modal" id="explain-lipo"><div class="proj-modal-bd"></div><div class="proj-modal-bx"><button class="proj-modal-cl">✕</button><h4>Batterie LiPo 2S</h4><p>LiPo (Lithium Polymère) est un type de batterie légère et rechargeable, très utilisée dans les drones et appareils portables. "2S" signifie 2 cellules en série, ce qui donne une tension de 7,4 V. Avec 350 mAh de capacité, elle permet au thermomètre de fonctionner plus de 36 heures sans recharge.</p></div></div>
+  <div class="proj-modal" id="explain-regulateur"><div class="proj-modal-bd"></div><div class="proj-modal-bx"><button class="proj-modal-cl">✕</button><h4>Régulateur LM78L05</h4><p>La batterie fournit 7,4 V, mais les composants du circuit ont besoin de 5 V stables. Le régulateur LM78L05 est un composant qui convertit automatiquement cette tension en 5 V constant, quelle que soit la charge de la batterie — un peu comme un transformateur électrique miniature.</p></div></div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><h4>Établissement</h4><ul><li>IUT de Bordeaux</li><li>BUT GEII</li><li><a href="https://www.iut.u-bordeaux.fr/geii/" target="_blank" rel="noreferrer">Site officiel</a></li></ul></div>
+      <div><h4>Mentions légales</h4><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+      <div><h4>Portfolio</h4><ul><li><a href="about.html">À propos</a></li><li><a href="experience.html">Expérience</a></li><li><a href="projects.html">Projets</a></li><li><a href="skills.html">Compétences</a></li></ul></div>
+      <div><h4>Contacts</h4><ul><li><a href="mailto:kelyann.crime@etu.u-bordeaux.fr">kelyann.crime@etu.u-bordeaux.fr</a></li><li><a href="https://www.linkedin.com/in/kelyann-crim%C3%A9-219b1539a" target="_blank" rel="noreferrer">LinkedIn</a></li></ul></div>
+    </div>
+    <p class="footer-note">© 2026 Kelyann CRIME</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      document.querySelectorAll('.proj-explain, .proj-explain-inline').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const modal = document.getElementById('explain-' + btn.dataset.explain);
+          if(modal){ modal.classList.add('open'); document.body.classList.add('lock-scroll'); }
+        });
+      });
+      document.querySelectorAll('.proj-modal').forEach(modal => {
+        modal.querySelector('.proj-modal-bd').addEventListener('click', () => { modal.classList.remove('open'); document.body.classList.remove('lock-scroll'); });
+        modal.querySelector('.proj-modal-cl').addEventListener('click', () => { modal.classList.remove('open'); document.body.classList.remove('lock-scroll'); });
+      });
+      document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.proj-modal.open').forEach(m=>{ m.classList.remove('open'); document.body.classList.remove('lock-scroll'); }); });
+    })();
+  </script>
+</body>
+</html>
